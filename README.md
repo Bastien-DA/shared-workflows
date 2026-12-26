@@ -24,6 +24,11 @@ Ce sont des workflows `workflow_call` : ils ne se lancent pas seuls. Chaque proj
 
 Étapes : checkout, setup .NET et Java 17, `dotnet restore`, début d'analyse Sonar, `dotnet build` (Release), `dotnet test` avec couverture OpenCover, fin d'analyse. Le job échoue si le quality gate Sonar n'est pas respecté (`sonar.qualitygate.wait=true`).
 
+**Prérequis côté projet** : les tests doivent tourner sous Microsoft.Testing.Platform (MTP), pas VSTest :
+
+- `global.json` contient `"test": { "runner": "Microsoft.Testing.Platform" }` ;
+- chaque projet de test référence le package `coverlet.MTP` (à la place de `coverlet.collector`).
+
 ### Appel depuis un projet
 
 `.github/workflows/ci.yaml` dans le repo de l'API :
