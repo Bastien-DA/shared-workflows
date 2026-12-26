@@ -1,4 +1,4 @@
-name: Shared .NET CI with SonarCloud
+name: Shared .NET CI with SonarCloud for dotnet api
 
 on:
     workflow_call:
@@ -56,14 +56,14 @@ jobs:
                   /o:"${{ secrets.SONAR_ORGANIZATION_KEY }}"
                   /d:sonar.host.url="https://sonarcloud.io"
                   /d:sonar.token="${{ secrets.SONAR_TOKEN }}"
-                  /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover.xml"
+                  /d:sonar.cs.opencover.reportsPaths="**/coverage.opencover*.xml"
                   /d:sonar.qualitygate.wait=true
 
             - name: Build
               run: dotnet build --no-restore --configuration Release
 
-            - name: Unit Tests and Code Coverage
-              run: dotnet test --no-build --configuration Release --verbosity normal --collect:"XPlat Code Coverage" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
+            - name: Unit Tests, Integration Tests and Code Coverage
+              run: dotnet test --no-build --configuration Release --verbosity normal --coverlet --coverlet-output-format opencover
 
             - name: Finalize SonarCloud analysis
               env:
